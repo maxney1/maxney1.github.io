@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Maxney · Video Editor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0a0a0a; color: #f0ede8; font-family: 'DM Sans', sans-serif; }
+    .pf-nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 40px; border-bottom: 1px solid #1e1e1e; }
+    .pf-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 3px; color: #c0392b; }
+    .pf-nav-links { display: flex; gap: 28px; list-style: none; }
+    .pf-nav-links li a { color: #888; text-decoration: none; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+    .pf-nav-links li a:hover { color: #c0392b; }
+    .pf-hero { display: grid; grid-template-columns: 340px 1fr; min-height: calc(100vh - 65px); }
+    .pf-left { border-right: 1px solid #1e1e1e; padding: 48px 36px; display: flex; flex-direction: column; gap: 32px; position: sticky; top: 0; height: calc(100vh - 65px); overflow-y: auto; }
+
+    /* FOTO DE PERFIL */
+    .pf-avatar-wrap { position: relative; width: 90px; height: 90px; }
+    .pf-avatar { width: 90px; height: 90px; border-radius: 50%; border: 2px solid #c0392b; overflow: hidden; background: #1a0a09; display: flex; align-items: center; justify-content: center; }
+    .pf-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .pf-avatar-initials { font-family: 'Bebas Neue', sans-serif; font-size: 30px; color: #c0392b; }
+    .pf-status { position: absolute; bottom: 4px; right: 4px; width: 12px; height: 12px; background: #27ae60; border-radius: 50%; border: 2px solid #0a0a0a; }
+
+    .pf-name { font-family: 'Bebas Neue', sans-serif; font-size: 42px; line-height: 1; letter-spacing: 3px; }
+    .pf-role { font-size: 11px; color: #c0392b; text-transform: uppercase; letter-spacing: 2px; margin-top: 6px; }
+    .pf-bio { font-size: 13px; color: #666; line-height: 1.75; font-weight: 300; }
+    .pf-badge { display: inline-block; background: #1a0a09; border: 1px solid #c0392b33; border-radius: 4px; padding: 3px 8px; font-size: 10px; color: #c0392b; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+    .pf-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pf-stat { background: #111; border: 1px solid #1e1e1e; border-radius: 8px; padding: 12px 14px; }
+    .pf-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: #c0392b; line-height: 1; }
+    .pf-stat-label { font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+    .pf-section-title { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #444; margin-bottom: 12px; }
+    .pf-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pf-tool { background: #111; border: 1px solid #1e1e1e; border-radius: 4px; padding: 5px 10px; font-size: 11px; color: #aaa; display: flex; align-items: center; gap: 6px; }
+    .pf-tool-dot { width: 6px; height: 6px; border-radius: 50%; background: #c0392b; flex-shrink: 0; }
+    .pf-contact-links { display: flex; flex-direction: column; gap: 8px; }
+    .pf-contact-item { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #555; text-decoration: none; transition: color 0.2s; }
+    .pf-contact-item:hover { color: #c0392b; }
+    .pf-contact-icon { width: 28px; height: 28px; background: #111; border: 1px solid #1e1e1e; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #888; flex-shrink: 0; font-weight: 500; }
+    .pf-cta { background: #c0392b; color: #fff; border: none; border-radius: 6px; padding: 12px 20px; font-family: 'DM Sans', sans-serif; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; width: 100%; transition: background 0.2s; margin-top: auto; }
+    .pf-cta:hover { background: #922b21; }
+    .entrega-badge { display: flex; align-items: center; gap: 8px; background: #111; border: 1px solid #1e1e1e; border-radius: 6px; padding: 8px 12px; font-size: 11px; color: #888; }
+    .entrega-dot { width: 7px; height: 7px; border-radius: 50%; background: #27ae60; flex-shrink: 0; }
+    .pf-right { padding: 40px 40px 60px; }
+    .pf-right-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 32px; }
+    .pf-right-title { font-family: 'Bebas Neue', sans-serif; font-size: 42px; letter-spacing: 2px; line-height: 1; }
+    .pf-right-sub { font-size: 12px; color: #444; text-transform: uppercase; letter-spacing: 1px; }
+    .pf-filters { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+    .pf-filter { background: #111; border: 1px solid #1e1e1e; border-radius: 20px; padding: 5px 14px; font-size: 11px; color: #555; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; transition: all 0.2s; }
+    .pf-filter.active { background: #c0392b; border-color: #c0392b; color: #fff; }
+    .pf-filter:hover:not(.active) { border-color: #333; color: #aaa; }
+    .pf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .pf-reel { position: relative; border-radius: 10px; overflow: hidden; cursor: pointer; border: 1px solid #1a1a1a; aspect-ratio: 9/16; transition: transform 0.2s, border-color 0.2s; background: #111; }
+    .pf-reel:hover { transform: scale(1.02); border-color: #c0392b; }
+    .pf-reel:hover .pf-reel-overlay { opacity: 1; }
+    .pf-reel:hover .pf-play-btn { transform: translate(-50%, -50%) scale(1); }
+    .pf-reel-thumb { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+    .pf-reel-overlay { position: absolute; inset: 0; background: rgba(192,57,43,0.18); opacity: 0; transition: opacity 0.2s; }
+    .pf-play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.8); width: 44px; height: 44px; background: rgba(192,57,43,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
+    .pf-play-triangle { width: 0; height: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 14px solid #fff; margin-left: 3px; }
+    .pf-reel-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 12px; background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, transparent 100%); }
+    .pf-reel-title { font-size: 12px; font-weight: 500; color: #f0ede8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pf-reel-cat { font-size: 10px; color: #c0392b; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+    .pf-reel-duration { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); border-radius: 4px; padding: 2px 6px; font-size: 10px; color: #aaa; }
+    .pf-reel-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .bg-auto1 { background: linear-gradient(160deg, #0d0a04 0%, #2a1f06 60%, #0d0a04 100%); }
+    .bg-auto2 { background: linear-gradient(160deg, #080a10 0%, #151e35 60%, #080a10 100%); }
+    .bg-life1 { background: linear-gradient(160deg, #0a0e0a 0%, #0e2a14 60%, #0a0e0a 100%); }
+    .bg-life2 { background: linear-gradient(160deg, #0a0a0e 0%, #1a1030 60%, #0a0a0e 100%); }
+    .bg-marca1 { background: linear-gradient(160deg, #1a0a09 0%, #3d0e0e 60%, #1a0a09 100%); }
+    .bg-marca2 { background: linear-gradient(160deg, #0e0a14 0%, #28103a 60%, #0e0a14 100%); }
+    .reel-lines { position: absolute; inset: 0; opacity: 0.06; background-image: repeating-linear-gradient(0deg, #fff 0px, #fff 1px, transparent 1px, transparent 18px); }
+  </style>
+</head>
+<body>
+
+  <nav class="pf-nav">
+    <!-- ✏️ CAMBIAR: Tu nombre/marca arriba a la izquierda -->
+    <div class="pf-logo">MAXNEY</div>
+    <ul class="pf-nav-links">
+      <li><a href="#trabajos">Proyectos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <div class="pf-hero">
+
+    <!-- ======= PANEL IZQUIERDO ======= -->
+    <aside class="pf-left">
+
+      <div>
+        <div class="pf-avatar-wrap">
+          <div class="pf-avatar">
+
+            <!-- ✅ FOTO DE PERFIL — elegí UNA de estas dos opciones:
+
+            OPCIÓN A) Usar una imagen desde internet (URL):
+              Borrá la línea de las iniciales y dejá solo esto:
+              <img src="https://TU-URL-DE-IMAGEN.jpg" alt="Maxney" />
+
+            OPCIÓN B) Usar una imagen que tenés en tu computadora:
+              Copiá la foto en la misma carpeta que este archivo HTML
+              y reemplazá "tu-foto.jpg" con el nombre exacto de tu archivo:
+              <img src="tu-foto.jpg" alt="Maxney" />
+
+            Por ahora aparecen las iniciales MX como placeholder:
+            -->
+            <span class="pf-avatar-initials"><img src="foto ia.jpg" alt="Maxney" /></span>
+
+          </div>
+          <div class="pf-status"></div>
+        </div>
+      </div>
+
+      <div>
+        <!-- ✏️ CAMBIAR: El badge de disponibilidad -->
+        <div class="pf-badge">Disponible para proyectos</div>
+
+        <!-- ✏️ CAMBIAR: Tu nombre -->
+        <div class="pf-name">MAXNEY</div>
+
+        <!-- ✏️ CAMBIAR: Tu rol -->
+        <div class="pf-role">Video Editor · Creador de Contenido</div>
+
+        <!-- ✏️ CAMBIAR: Tu bio -->
+        <p class="pf-bio" style="margin-top:14px;">
+          Editor especializado en redes sociales y publicidad corporativa.
+          Entiendo las plataformas desde adentro — mantengo mis propias cuentas
+          en TikTok e Instagram. Actualmente trabajo con una agencia del sector automotriz.
+        </p>
+      </div>
+
+      <div class="entrega-badge">
+        <div class="entrega-dot"></div>
+        <!-- ✏️ CAMBIAR: Tu propuesta de valor -->
+        Entrega garantizada en 48 hs
+      </div>
+
+      <!-- ✏️ CAMBIAR: Tus números reales -->
+      <div class="pf-stats">
+        <div class="pf-stat">
+          <div class="pf-stat-num">+50</div>
+          <div class="pf-stat-label">Proyectos</div>
+        </div>
+        <div class="pf-stat">
+          <div class="pf-stat-num">3–5</div>
+          <div class="pf-stat-label">Años exp.</div>
+        </div>
+        <div class="pf-stat">
+          <div class="pf-stat-num">48h</div>
+          <div class="pf-stat-label">Entrega</div>
+        </div>
+        <div class="pf-stat">
+          <div class="pf-stat-num">4K</div>
+          <div class="pf-stat-label">Resolución</div>
+        </div>
+      </div>
+
+      <!-- ✏️ CAMBIAR: Agregá o quitá programas -->
+      <div>
+        <div class="pf-section-title">Software</div>
+        <div class="pf-tools">
+          <div class="pf-tool"><div class="pf-tool-dot"></div>Premiere Pro</div>
+          <div class="pf-tool"><div class="pf-tool-dot"></div>Photoshop</div>
+          <!-- Para agregar otro: copiá la línea de arriba y cambiá el nombre -->
+        </div>
+      </div>
+
+      <!-- ✏️ CAMBIAR: Tu contacto real -->
+      <div id="contacto">
+        <div class="pf-section-title">Contacto</div>
+        <div class="pf-contact-links">
+          <a class="pf-contact-item" href="mailto:maxneyyyy@gmail.com">
+            <div class="pf-contact-icon">@</div>
+            maxneyyyy@gmail.com <!-- ✏️ tu email -->
+          </a>
+          <a class="pf-contact-item" href="https://instagram.com/maxneyyy" target="_blank">
+            <div class="pf-contact-icon">IG</div>
+            @maxneyyy <!-- ✏️ tu usuario de Instagram -->
+          </a>
+        </div>
+      </div>
+
+      <!-- ✏️ CAMBIAR: el mailto con tu email real -->
+      <button class="pf-cta" onclick="window.location='mailto:maxneyyyy@gmail.com'">
+        Contratar · Contactar
+      </button>
+
+    </aside>
+
+    <!-- ======= PANEL DERECHO — GRILLA DE VIDEOS ======= -->
+    <main class="pf-right" id="trabajos">
+
+      <div class="pf-right-header">
+        <div class="pf-right-title">Trabajos</div>
+        <!-- ✏️ CAMBIAR: el año si querés -->
+        <div class="pf-right-sub">Selección 2024–2025</div>
+      </div>
+
+      <!-- ✏️ CAMBIAR: Los filtros deben coincidir con data-cat de los reels -->
+      <div class="pf-filters">
+        <div class="pf-filter active" onclick="filterReels('all', this)">Todos</div>
+        <div class="pf-filter" onclick="filterReels('automotriz', this)">Automotriz</div>
+        <div class="pf-filter" onclick="filterReels('lifestyle', this)">Lifestyle</div>
+        <div class="pf-filter" onclick="filterReels('marca', this)">Marca</div>
+      </div>
+
+      <div class="pf-grid" id="reelsGrid">
+
+        <!-- =====================================================
+             ✅ CÓMO AGREGAR UN VIDEO TUYO:
+
+             Cada "reel" es un bloque como este. Para cada video:
+
+             1. data-cat=""   → escribí la categoría: automotriz / lifestyle / marca
+             2. href=""       → pegá el link de tu video (YouTube, TikTok, Instagram, Drive)
+             3. La imagen de fondo (thumbnail):
+                - Opción A (URL): cambiá el <div class="pf-reel-placeholder bg-auto1">
+                  por <img class="pf-reel-thumb" src="https://TU-THUMBNAIL.jpg" />
+                - Opción B (archivo local): <img class="pf-reel-thumb" src="thumb1.jpg" />
+             4. pf-reel-duration → duración del video (ej: "0:30")
+             5. pf-reel-title   → título del video
+             6. pf-reel-cat     → nombre de la categoría visible
+        ===================================================== -->
+
+        <!-- VIDEO 1 -->
+        <a class="pf-reel" data-cat="automotriz" href="https://www.instagram.com/reel/DV4EURBEbGd/" target="_blank">
+          <!-- ✏️ Reemplazá este div por <img class="pf-reel-thumb" src="TU-IMAGEN.jpg" /> -->
+          <img class="pf-reel-thumb" src="eficiencia1.jpg" alt="Eficiencia Automoviles" />
+          <div class="pf-reel-duration">0:30</div> <!-- ✏️ duración -->
+          <div class="pf-reel-overlay"></div>
+          <div class="pf-play-btn"><div class="pf-play-triangle"></div></div>
+          <div class="pf-reel-info">
+            <div class="pf-reel-title">Eficiencia Automoviles</div> <!-- ✏️ título -->
+            <div class="pf-reel-cat">Automotriz</div> <!-- ✏️ categoría visible -->
+          </div>
+        </a>
+
+        <!-- VIDEO 2 -->
+        <a class="pf-reel" data-cat="automotriz" href="https://www.instagram.com/p/DWG3PQ1EYjl/" target="_blank">
+          <img class="pf-reel-thumb" src="detailling.jpg" alt="Eficiencia Automoviles" />
+          <div class="pf-reel-duration">0:20</div>
+          <div class="pf-reel-overlay"></div>
+          <div class="pf-play-btn"><div class="pf-play-triangle"></div></div>
+          <div class="pf-reel-info">
+            <div class="pf-reel-title">DETAILLING CARS</div>
+            <div class="pf-reel-cat">Automotriz</div>
+          </div>
+        </a>
+
+        <!-- VIDEO 3 -->
+        <a class="pf-reel" data-cat="lifestyle" href="https://www.tiktok.com/@erickvisual/video/7600244229067115797" target="_blank">
+          <img class="pf-reel-thumb" src="max1.jpg" alt="Eficiencia Automoviles" />
+          <div class="pf-reel-duration">1:00</div>
+          <div class="pf-reel-overlay"></div>
+          <div class="pf-play-btn"><div class="pf-play-triangle"></div></div>
+          <div class="pf-reel-info">
+            <div class="pf-reel-title">Tutorial de Edición</div>
+            <div class="pf-reel-cat">Lifestyle</div>
+          </div>
+        </a>
+
+        <!-- VIDEO 4 -->
+        <a class="pf-reel" data-cat="lifestyle" href="https://www.instagram.com/p/DVcq4YrDQH1/" target="_blank">
+          <img class="pf-reel-thumb" src="max2.jpg" alt="Eficiencia Automoviles" />
+          <div class="pf-reel-duration">0:45</div>
+          <div class="pf-reel-overlay"></div>
+          <div class="pf-play-btn"><div class="pf-play-triangle"></div></div>
+          <div class="pf-reel-info">
+            <div class="pf-reel-title">Day in the Life</div>
+            <div class="pf-reel-cat">Lifestyle</div>
+          </div>
+        </a>
+
+        <!-- VIDEO 5 -->
+        <a class="pf-reel" data-cat="marca" href="https://www.instagram.com/reel/DO_sEykDnsh/" target="_blank">
+          <img class="pf-reel-thumb" src="nqn.jpg" alt="Eficiencia Automoviles" />
+          <div class="pf-reel-duration">0:15</div>
+          <div class="pf-reel-overlay"></div>
+          <div class="pf-play-btn"><div class="pf-play-triangle"></div></div>
+          <div class="pf-reel-info">
+            <div class="pf-reel-title">Reel Corporativo</div>
+            <div class="pf-reel-cat">Marca</div>
+          </div>
+        </a>
+
+        <!-- VIDEO 6 -->
+        <a class="pf-reel" data-cat="marca" href="https://www.tiktok.com/@erickvisual/video/7623988551478234385" target="_blank">
+          <img class="pf-reel-thumb" src="reeliphone1.jpg" alt="Eficiencia Automoviles" />
+          <div class="pf-reel-duration">0:40</div>
+          <div class="pf-reel-overlay"></div>
+          <div class="pf-play-btn"><div class="pf-play-triangle"></div></div>
+          <div class="pf-reel-info">
+            <div class="pf-reel-title">Identidad Visual</div>
+            <div class="pf-reel-cat">Marca</div>
+          </div>
+        </a>
+
+        <!-- ✏️ Para agregar más videos, copiá uno de los bloques de arriba y pegalo acá -->
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    function filterReels(cat, el) {
+      document.querySelectorAll('.pf-filter').forEach(f => f.classList.remove('active'));
+      el.classList.add('active');
+      document.querySelectorAll('.pf-reel').forEach(r => {
+        r.style.display = (cat === 'all' || r.dataset.cat === cat) ? 'block' : 'none';
+      });
+    }
+  </script>
+
+</body>
+</html>
